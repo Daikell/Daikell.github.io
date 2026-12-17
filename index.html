@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daiane Fernandes — Product Owner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ground: #fff8e2;
+      --ground-deep: #f8eed1;
+      --card: #ffffff;
+      --ink: #191509;
+      --ink-soft: #5d5647;
+      --ink-faint: #756e5c;
+      --rule: #ece2c6;
+      --rule-strong: #dacfae;
+      --signal: #7a515e;
+      --signal-field: #be7c8d;
+      --signal-wash: #f6e6e9;
+      --night: #17140d;
+      --radius-md: 1rem;
+      --radius-lg: 1.75rem;
+      --radius-xl: 2.25rem;
+      --radius-pill: 999px;
+      --font-body: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 82rem;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      padding-block: 1rem;
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.04em;
+      justify-self: start;
+    }
+    .brand em { font-style: italic; font-weight: 500; color: var(--signal); }
+    nav.pill-nav {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid color-mix(in srgb, var(--rule) 75%, transparent);
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    nav.pill-nav a {
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-pill);
+      color: var(--ink-soft);
+      transition: background 0.2s, color 0.2s;
+    }
+    nav.pill-nav a:hover {
+      background: var(--signal-wash);
+      color: var(--signal);
+    }
+    .header-meta {
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+      color: var(--ink-faint);
+    }
+    .cv-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .cv-link:hover { color: var(--signal); }
+
+    /* Hero */
+    .hero {
+      padding-top: clamp(8.5rem, 14vw, 11.5rem);
+      padding-bottom: 4rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 2.25rem;
+    }
+    .avatar {
+      position: relative;
+      width: clamp(6.5rem, 12vw, 9.5rem);
+      height: clamp(6.5rem, 12vw, 9.5rem);
+      border-radius: var(--radius-pill);
+      background: var(--signal-field);
+      display: grid;
+      place-items: center;
+      color: var(--ground);
+      font-weight: 700;
+      font-size: 2.5rem;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .status-dot {
+      position: absolute;
+      right: 10%;
+      bottom: 8%;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 999px;
+      background: #22c55e;
+      border: 2.5px solid var(--ground);
+    }
+    .social-pills {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .social-btn {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--rule);
+      background: var(--card);
+      color: var(--signal);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+    .social-btn:hover {
+      background: var(--signal-field);
+      border-color: var(--signal-field);
+      color: var(--ground);
+      transform: translateY(-2px);
+    }
+    .hero h1 {
+      margin-top: 1.25rem;
+      font-size: clamp(2.6rem, 7.2vw, 6.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      max-width: 16ch;
+    }
+    .hero h1 em {
+      display: block;
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .stat-card {
+      background: var(--card);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .stat-value {
+      margin-top: 0.75rem;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--signal);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-desc {
+      margin: 0.75rem auto 0;
+      max-width: 22ch;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Section Headings */
+    section.spaced { padding-block: clamp(4rem, 8vw, 7rem); }
+    .section-head {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .section-head h2 em { font-weight: 400; font-style: italic; }
+    .section-head p {
+      margin: 1rem auto 0;
+      max-width: 48ch;
+      color: var(--ink-faint);
+      font-size: 0.95rem;
+    }
+
+    /* Horizontal Carousel */
+    .carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 1.5rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .product-card {
+      flex: 0 0 clamp(15.5rem, 24vw, 19rem);
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      color: #fff8e2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+    .product-card::after {
+      content: "";
+      position: absolute;
+      right: -3.5rem;
+      bottom: -3.5rem;
+      width: 11rem;
+      height: 11rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 248, 226, 0.22);
+      background: radial-gradient(circle, rgba(255,248,226,0.2), transparent 68%);
+    }
+    .product-card h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.15; }
+    .product-card p { margin-top: 0.6rem; font-size: 0.9rem; opacity: 0.88; line-height: 1.45; }
+
+    /* Impact Numbers */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 3.5rem;
+    }
+    .impact-item {
+      border-bottom: 1px solid var(--rule);
+      padding-block: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .impact-num {
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .impact-text { color: var(--ink-soft); max-width: 38ch; }
+
+    /* Capabilities Cards */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .cap-card {
+      min-height: 24rem;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      color: #fff8e2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .cap-card:hover { transform: translateY(-4px); }
+    .cap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .cap-tag {
+      border: 1px solid rgba(255, 248, 226, 0.55);
+      background: rgba(25, 21, 9, 0.42);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .cap-card h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    /* Tools */
+    .tools-row {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: 1.5rem 2.5rem;
+      border-top: 1px solid var(--rule);
+      padding-block: 1.75rem;
+      align-items: baseline;
+    }
+    .tools-row h3 { font-size: 0.95rem; font-weight: 600; }
+    .tool-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tool-pill {
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--rule);
+      background: var(--card);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tool-pill:hover {
+      border-color: var(--signal-field);
+      background: var(--signal-wash);
+    }
+
+    /* Cases */
+    .cases-list { display: flex; flex-direction: column; gap: 5rem; }
+    .case-item {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .case-item.reverse .case-visual { order: 2; }
+    .case-visual {
+      aspect-ratio: 5 / 4;
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff8e2;
+    }
+    .case-metric-badge {
+      position: absolute;
+      right: 6%;
+      top: 30%;
+      width: 44%;
+      padding: 1rem 1.1rem;
+      border-radius: 1rem;
+      background: rgba(25, 21, 9, 0.45);
+      border: 1px solid rgba(255, 248, 226, 0.35);
+      backdrop-filter: blur(12px);
+    }
+    .case-metric-badge strong { display: block; font-size: 2rem; line-height: 1; }
+    .case-metric-badge span { display: block; margin-top: 0.4rem; }
+    .case-bottom-pill {
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      right: 0;
+      background: #191509;
+      color: #fff8e2;
+      padding: 1rem 1.25rem;
+      border-top-left-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .check-circle {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: #f2c14e;
+      color: #191509;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+    .case-copy h3 {
+      margin-top: 0.85rem;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .case-copy p.desc { margin-top: 1rem; color: var(--ink-soft); }
+    .btn-outline {
+      margin-top: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--signal-field);
+      color: var(--signal);
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--signal-wash); }
+    .case-details {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--rule);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    .case-details.open { display: block; }
+    .case-details strong { color: var(--ink); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      list-style: none;
+      margin-top: 2.5rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9.25rem;
+      top: 2rem;
+      bottom: 1rem;
+      width: 1px;
+      background: linear-gradient(var(--rule-strong) 85%, transparent);
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 8rem 2.5rem 1fr;
+      gap: 1.25rem;
+      padding-block: 0.75rem;
+      align-items: start;
+    }
+    .tl-year { text-align: right; padding-top: 2rem; color: var(--signal); }
+    .tl-dot-col { display: flex; justify-content: center; padding-top: 2.1rem; }
+    .tl-dot {
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: 999px;
+      background: var(--signal);
+      border: 3px solid var(--ground);
+      position: relative;
+      z-index: 1;
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+    }
+    .tl-card.current { border-color: var(--signal-field); }
+    .badge-now {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--signal-wash);
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+    .tl-card h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .tl-card p { margin-top: 0.6rem; color: var(--ink-soft); font-size: 0.95rem; max-width: 62ch; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+    .tl-tags span {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-copy h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.3; }
+    .about-copy p { margin-top: 1rem; color: var(--ink-soft); max-width: 58ch; }
+    .interest-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .interest-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--rule-strong);
+      font-size: 0.9rem;
+    }
+    .about-meta {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .about-photo {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, #b46b80, #66424e);
+      display: grid;
+      place-items: center;
+      color: #fff8e2;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 2rem;
+    }
+    .photo-badge {
+      position: absolute;
+      left: -1rem;
+      bottom: -0.75rem;
+      background: var(--night);
+      color: #fff8e2;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--night);
+      color: #faf4e4;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      margin-top: 3rem;
+    }
+    .footer-cta {
+      padding-block: clamp(5rem, 10vw, 8rem) 4.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .footer-cta h2 {
+      font-size: clamp(2.4rem, 6.5vw, 5.25rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      max-width: 14ch;
+    }
+    .footer-cta h2 em { font-weight: 400; font-style: italic; display: block; }
+    .footer-cta p { margin-top: 1.75rem; color: #b3ab97; max-width: 44ch; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+    .footer-btn {
+      padding: 0.85rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid #4c4534;
+      transition: all 0.2s;
+    }
+    .footer-btn:hover { background: #faf4e4; border-color: #faf4e4; color: var(--night); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 2rem;
+      border-top: 1px solid #2e2a1f;
+      color: #b3ab97;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      nav.pill-nav { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid, .cap-grid, .case-item, .about-grid, .tools-row { grid-template-columns: 1fr; }
+      .case-item.reverse .case-visual { order: 0; }
+      .timeline::before { left: 0.45rem; }
+      .tl-item { grid-template-columns: 1rem 1fr; }
+      .tl-year { display: none; }
+      .about-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#topo" class="brand">dai <em>fernandes</em></a>
+      <nav class="pill-nav label" aria-label="Principal">
+        <a href="#work">Projetos</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#about">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="header-meta label">
+        <span>Brasil · Remoto</span>
+        <a class="cv-link" href="#contato">↓ Currículo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="container hero">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <!-- Troque o texto "DF" por: <img src="sua-foto.jpg" alt="Daiane Fernandes"> -->
+          DF
+          <span class="status-dot" title="Aberta a conexões"></span>
+        </div>
+        <div class="social-pills">
+          <a href="https://www.linkedin.com" target="_blank" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="mailto:seu-email@exemplo.com" class="social-btn" aria-label="Email">@</a>
+        </div>
+      </div>
+
+      <p class="label" style="color: var(--ink-faint);">Product Owner &amp; UX Background</p>
+      <h1>
+        Eu transformo problemas
+        <em>em produtos que geram resultado.</em>
+      </h1>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="label" style="color: var(--ink-faint);">Tempo de casa</p>
+          <p class="stat-value">+5</p>
+          <p class="stat-desc">anos atuando com produto digital</p>
+        </div>
+        <div class="stat-card">
+          <p class="label" style="color: var(--ink-faint);">Squads</p>
+          <p class="stat-value">3</p>
+          <p class="stat-desc">frentes: consumidor, parceiro e growth</p>
+        </div>
+        <div class="stat-card">
+          <p class="label" style="color: var(--ink-faint);">Foco</p>
+          <p class="stat-value">UX→PO</p>
+          <p class="stat-desc">visão de experiência unida a negócio</p>
+        </div>
+        <div class="stat-card">
+          <p class="label" style="color: var(--ink-faint);">Comunidade</p>
+          <p class="stat-value">PCamp</p>
+          <p class="stat-desc">voluntária e ativa em comunidades de produto</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Carousel -->
+    <section class="spaced" aria-label="Produtos e frentes">
+      <div class="container section-head">
+        <h2>Produtos pelos quais <em>já passei</em></h2>
+        <p>Diferentes jornadas de marketplace, retenção, pagamentos e conformidade.</p>
+      </div>
+      <div class="carousel-track">
+        <article class="product-card" style="background: linear-gradient(160deg, #5d7bb0, #344c77);">
+          <h3>Cashback &amp; Fidelização</h3>
+          <p>Estratégia, regras de negócio e lançamentos progressivos para aumentar recompra e engajamento.</p>
+        </article>
+        <article class="product-card" style="background: linear-gradient(160deg, #a86478, #6d3a49);">
+          <h3>Experiência de Compra</h3>
+          <p>Fluxos de carrinho, retirada na loja ("Apenas Retirada"), visibilidade de categorias e conversão mobile.</p>
+        </article>
+        <article class="product-card" style="background: linear-gradient(160deg, #b87b42, #7a4c21);">
+          <h3>Pagamentos &amp; Antifraude</h3>
+          <p>Análise de captura, chargeback, integrações com gateways e proteção de receita.</p>
+        </article>
+        <article class="product-card" style="background: linear-gradient(160deg, #52848c, #2b5258);">
+          <h3>Privacidade &amp; LGPD</h3>
+          <p>Mascaramento de telefone (0800 proxy) para parceiros, equilibrando segurança e experiência.</p>
+        </article>
+        <article class="product-card" style="background: linear-gradient(160deg, #866b93, #4e3b58);">
+          <h3>Documentação &amp; Ops</h3>
+          <p>Estruturação de regras de produto para alinhar suporte, comercial, engenharia e QA.</p>
+        </article>
+      </div>
+      <p class="label" style="text-align: center; color: var(--ink-faint); margin-top: 0.75rem;">← arraste →</p>
+    </section>
+
+    <!-- Impact Numbers (edite com seus números reais) -->
+    <section class="container spaced">
+      <div class="section-head">
+        <h2>Números que <em>se mexeram</em>.</h2>
+        <p>Substitua os exemplos abaixo pelos indicadores reais que você quer destacar.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-item">
+          <span class="impact-num" style="color: #be7c8d;">+XX%</span>
+          <span class="impact-text">no aumento de conversão após melhorias no fluxo de compra e carrinho</span>
+        </div>
+        <div class="impact-item">
+          <span class="impact-num" style="color: #be7c8d;">+XX%</span>
+          <span class="impact-text">na recompra de usuários impactados pelas releases de Cashback</span>
+        </div>
+        <div class="impact-item">
+          <span class="impact-num" style="color: #9a5568;">R$ XXk</span>
+          <span class="impact-text">recuperados em chargeback por meio de investigação técnica e alinhamento comercial</span>
+        </div>
+        <div class="impact-item">
+          <span class="impact-num" style="color: #c08a4a;">100%</span>
+          <span class="impact-text">dos parceiros adequados às diretrizes de privacidade de telefone (LGPD)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="container spaced">
+      <div class="section-head">
+        <h2>Essa é a minha <em>praia</em>.</h2>
+        <p>Três pilares que guiam meu trabalho do discovery ao rollout.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card" style="background: linear-gradient(155deg, #6f9c8c, #456b5d);">
+          <div class="cap-tags">
+            <span class="cap-tag">Discovery</span>
+            <span class="cap-tag">UX Research</span>
+            <span class="cap-tag">Regras de negócio</span>
+            <span class="cap-tag">Prototipação</span>
+          </div>
+          <h3>Descoberta e Experiência</h3>
+        </article>
+        <article class="cap-card" style="background: linear-gradient(155deg, #8f739a, #5e4568);">
+          <div class="cap-tags">
+            <span class="cap-tag">Roadmap</span>
+            <span class="cap-tag">MVP &amp; Rollout</span>
+            <span class="cap-tag">Métricas (GMV/Conversão)</span>
+            <span class="cap-tag">QA em Staging &amp; Prod</span>
+          </div>
+          <h3>Execução e Entrega</h3>
+        </article>
+        <article class="cap-card" style="background: linear-gradient(155deg, #b46b80, #7d3f53);">
+          <div class="cap-tags">
+            <span class="cap-tag">Squads ágeis</span>
+            <span class="cap-tag">Refinamento</span>
+            <span class="cap-tag">Alinhamento com áreas</span>
+            <span class="cap-tag">Documentação</span>
+          </div>
+          <h3>Liderança e Alinhamento</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="container spaced">
+      <p class="label" style="color: var(--ink-faint); margin-bottom: 1.5rem;">Ferramentas que eu uso</p>
+      <div class="tools-row">
+        <h3>Produto &amp; Design</h3>
+        <div class="tool-pills">
+          <span class="tool-pill">Figma</span>
+          <span class="tool-pill">Jira</span>
+          <span class="tool-pill">Miro</span>
+          <span class="tool-pill">Notion</span>
+          <span class="tool-pill">Canva</span>
+        </div>
+      </div>
+      <div class="tools-row">
+        <h3>Validação &amp; IA</h3>
+        <div class="tool-pills">
+          <span class="tool-pill">TestFlight</span>
+          <span class="tool-pill">Builds APK</span>
+          <span class="tool-pill">Gemini / ChatGPT</span>
+          <span class="tool-pill">Análise de funil</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="work" class="container spaced">
+      <div class="section-head">
+        <h2>Prova, <em>não promessa</em>.</h2>
+        <p>Alguns cases selecionados com contexto, decisões e impacto.</p>
+      </div>
+
+      <div class="cases-list">
+        <article class="case-item">
+          <div class="case-visual" style="background: linear-gradient(155deg, #c98a9b, #8a4a5e);">
+            <div class="case-metric-badge">
+              <strong>R1 &amp; R2</strong>
+              <span class="label">Releases em produção</span>
+            </div>
+            <div class="case-bottom-pill">
+              <span class="check-circle">✓</span>
+              <span>Cashback lançado em produção</span>
+            </div>
+          </div>
+          <div class="case-copy">
+            <p class="label" style="color: var(--ink-faint);">Growth &amp; Retenção · Marketplace</p>
+            <h3>Programa de Cashback em duas releases</h3>
+            <p class="desc">Condução de produto, definição de regras de negócio e validação em staging e produção para lançar e evoluir o fluxo de cashback do zero.</p>
+            <button type="button" class="btn-outline label" onclick="toggleCase(this)">Ver o case ↓</button>
+            <div class="case-details">
+              <p><strong>Contexto:</strong> Criar um incentivo recorrente para aumentar a frequência de compra.</p>
+              <p style="margin-top: 0.5rem;"><strong>Decisão:</strong> Dividir a entrega em duas releases para validar estabilidade de integração com pagamentos e regras de uso.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-item reverse">
+          <div class="case-visual" style="background: linear-gradient(155deg, #5f9aa0, #24525a);">
+            <div class="case-metric-badge">
+              <strong>LGPD</strong>
+              <span class="label">Privacidade garantida</span>
+            </div>
+            <div class="case-bottom-pill">
+              <span class="check-circle">✓</span>
+              <span>Mascaramento 0800 em produção</span>
+            </div>
+          </div>
+          <div class="case-copy">
+            <p class="label" style="color: var(--ink-faint);">Privacidade · Parceiros</p>
+            <h3>Proteção de dados com mascaramento de telefone</h3>
+            <p class="desc">Implementação do fluxo de 0800 proxy para proteger o contato dos estabelecimentos parceiros, alinhando exigências da LGPD à operação.</p>
+            <button type="button" class="btn-outline label" onclick="toggleCase(this)">Ver o case ↓</button>
+            <div class="case-details">
+              <p><strong>Contexto:</strong> Expor telefones reais gerava risco de privacidade e desvios de contato.</p>
+              <p style="margin-top: 0.5rem;"><strong>Resultado:</strong> Rollout completo mantendo a comunicação ativa entre clientes e parceiros.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-item">
+          <div class="case-visual" style="background: linear-gradient(155deg, #d09a58, #8c5825);">
+            <div class="case-metric-badge">
+              <strong>100%</strong>
+              <span class="label">Alinhamento técnico</span>
+            </div>
+            <div class="case-bottom-pill">
+              <span class="check-circle">✓</span>
+              <span>Acordo de reembolso concluído</span>
+            </div>
+          </div>
+          <div class="case-copy">
+            <p class="label" style="color: var(--ink-faint);">Pagamentos · Receita</p>
+            <h3>Investigação de chargeback e recuperação de receita</h3>
+            <p class="desc">Tradução de descobertas técnicas de captura de pagamento para os times comercial e jurídico, viabilizando acordo de reembolso.</p>
+            <button type="button" class="btn-outline label" onclick="toggleCase(this)">Ver o case ↓</button>
+            <div class="case-details">
+              <p><strong>Papel:</strong> Atuar como ponte entre engenharia, comercial e jurídico para comprovar a causa raiz e sustentar a negociação.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="trajetoria" class="container spaced">
+      <p class="label" style="color: var(--ink-faint);">Trajetória</p>
+      <ol class="timeline">
+        <li class="tl-item">
+          <p class="label tl-year">2024 — Agora</p>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <article class="tl-card current">
+            <span class="label badge-now">Agora</span>
+            <h3>Product Owner · Quero</h3>
+            <p>Gestão de squads de consumidor, parceiro e growth/inovação, liderando descoberta, regras de negócio, priorização, documentação e validação de releases mobile e web.</p>
+            <div class="tl-tags">
+              <span>Marketplace</span><span>Mobile</span><span>Pagamentos</span><span>Growth</span>
+            </div>
+          </article>
+        </li>
+        <li class="tl-item">
+          <p class="label tl-year">Anterior</p>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <article class="tl-card">
+            <h3>UX Designer · Quero</h3>
+            <p>Atuação em experiência do usuário, prototipação e pesquisa antes da transição interna para Product Owner — o que me deu base sólida para conectar problemas reais de uso com objetivos de negócio.</p>
+            <div class="tl-tags">
+              <span>UX Design</span><span>Discovery</span><span>Figma</span><span>Handoff</span>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container spaced">
+      <div class="section-head">
+        <p class="label" style="color: var(--ink-faint); margin-bottom: 0.75rem;">Sobre</p>
+        <h2>Quem é a <em>Daiane</em></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h3>Visão de UX com foco em resultado de negócio.</h3>
+          <p>Comecei minha jornada em produto como UX Designer e fiz a transição para Product Owner, atuando de ponta a ponta com times multidisciplinares.</p>
+          <p>Gosto de organizar o caos, documentar bem as regras do jogo e garantir que o que vai para produção resolve uma dor real de quem usa o produto.</p>
+
+          <p class="label" style="color: var(--signal); margin-top: 2rem;">Comunidades &amp; interesses</p>
+          <div class="interest-pills">
+            <span class="interest-pill">Mulheres de Produto</span>
+            <span class="interest-pill">Product Camp</span>
+            <span class="interest-pill">Design &amp; Decoração</span>
+            <span class="interest-pill">Inglês</span>
+            <span class="interest-pill">Família</span>
+          </div>
+
+          <div class="about-meta">
+            <div>
+              <p class="label" style="color: var(--ink-faint);">Base</p>
+              <p style="margin-top: 0.35rem; font-size: 0.92rem;">Brasil · Remoto</p>
+            </div>
+            <div>
+              <p class="label" style="color: var(--ink-faint);">Idiomas</p>
+              <p style="margin-top: 0.35rem; font-size: 0.92rem;">Português · Inglês (em estudo)</p>
+            </div>
+            <div>
+              <p class="label" style="color: var(--ink-faint);">Atuação</p>
+              <p style="margin-top: 0.35rem; font-size: 0.92rem;">Product Owner / PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-photo">
+          <span>Sua foto aqui<br><small style="opacity:0.8; font-weight:400;">(proporção 3:4)</small></span>
+          <span class="label photo-badge">Produto &amp; UX</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="container footer-cta">
+      <h2>Vamos construir <em>algo juntos?</em></h2>
+      <p>Me conta qual é o desafio de produto. Vou adorar trocar uma ideia.</p>
+      <div class="footer-actions">
+        <a href="mailto:seu-email@exemplo.com" class="label footer-btn">Enviar e-mail</a>
+        <a href="https://www.linkedin.com" target="_blank" class="label footer-btn">LinkedIn</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="brand" style="color: #faf4e4;">dai <em style="color: #dba7b4;">fernandes</em></span>
+      <p class="label">© 2026 Daiane Fernandes. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleCase(btn) {
+      const details = btn.nextElementSibling;
+      const isOpen = details.classList.toggle('open');
+      btn.textContent = isOpen ? 'Fechar case ↑' : 'Ver o case ↓';
+    }
+  </script>
+</body>
+</html>
